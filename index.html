@@ -289,7 +289,7 @@ button{font-family:var(--sans)}
 .card-body em{color:#e3e7f5}
 .card-body code, .why code, .tx code{
   font-family:var(--mono); font-size:.9em; color:#e6e2ff; background:rgba(139,123,255,.1);
-  border:1px solid rgba(139,123,255,.2); border-radius:5px; padding:1px 5px; white-space:nowrap;
+  border:1px solid rgba(139,123,255,.2); border-radius:5px; padding:1px 5px; white-space:normal; overflow-wrap:anywhere;
 }
 .tbl code, .why code{white-space:normal; word-break:break-word}
 
@@ -476,7 +476,7 @@ html[data-theme="light"]{
   --bg:#ffffff; --bg-soft:#f7f8fb; --side:#fbfbfd; --top:rgba(255,255,255,.9);
   --panel:#ffffff; --panel2:#ffffff; --panel3:#f1f2f7;
   --line:#e7e9f0; --line2:#d8dce8;
-  --txt:#1d2130; --muted:#5d657a; --dim:#78809a; --white:#0f1220;
+  --txt:#1d2130; --muted:#5d657a; --dim:#687089; --white:#0f1220;
   --violet:#6c5ce7;
 }
 html[data-theme="light"] body{background:#fff; color:#1d2130}
@@ -599,7 +599,7 @@ html[data-theme="light"] .code .btn3d.ghost, html[data-theme="light"] .overlay .
 html[data-theme="light"] .code .btn3d.ghost svg, html[data-theme="light"] .overlay .btn3d.ghost svg{color:#a99cff}
 html[data-theme="light"] .code .btn3d.ghost:hover, html[data-theme="light"] .overlay .btn3d.ghost:hover{color:#fff; border-color:#4a4f86; background:linear-gradient(180deg,#2a3152 0%,#1d233a 100%)}
 html[data-theme="light"] .pager-btn b{color:#10121f}
-html[data-theme="light"] .footer{color:var(--dim)}
+html[data-theme="light"] .footer{color:#5d657a}
 html[data-theme="light"] .foot-links a{color:#5d657a}
 html[data-theme="light"] .foot-links a:hover{color:#111322}
 html[data-theme="light"] .rail{border-left-color:var(--line)}
@@ -641,6 +641,10 @@ html[dir="rtl"] .why{border-left:1px solid rgba(139,123,255,.2); border-right:3p
 html[data-theme="light"][dir="rtl"] .why{border-right-color:#6c5ce7}
 html[dir="rtl"] .pager-btn{text-align:right}
 html[dir="rtl"] .pager-btn.next{justify-content:flex-start; text-align:left}
+html[dir="rtl"] .code{direction:ltr}
+html[dir="rtl"] .code .bar{direction:ltr}
+html[dir="rtl"] .code pre{text-align:left; direction:ltr}
+html[dir="rtl"] code{direction:ltr; unicode-bidi:isolate}
 @media (min-width:1400px){
   html[dir="rtl"] .main{padding-right:0; padding-left:240px}
 }
@@ -666,6 +670,12 @@ html[dir="rtl"] .pager-btn.next{justify-content:flex-start; text-align:left}
   #sidebar{width:288px; transform:translateX(-102%); transition:transform .22s cubic-bezier(.2,.7,.3,1); box-shadow:20px 0 60px rgba(0,0,0,.6)}
   body.drawer #sidebar{transform:translateX(0)}
   body.drawer #scrim{display:block}
+}
+@media (max-width:380px){
+  .topbar{gap:6px; padding:0 10px}
+  .search-wrap{min-width:0; flex:1 1 60px; max-width:none}
+  #search{padding:0 10px 0 32px}
+  .langs .lang-btn{padding:7px 7px}
 }
 @media (max-width:700px){
   .brand b{display:none}
